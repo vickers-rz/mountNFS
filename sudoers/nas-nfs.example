@@ -1,0 +1,11 @@
+# Allow vickers to mount/unmount the fixed NAS NFS share without a password.
+# Install with:
+#   sudo visudo -f /etc/sudoers.d/nas-nfs
+#
+# Validate with:
+#   sudo visudo -cf /etc/sudoers.d/nas-nfs
+
+vickers ALL=(root) NOPASSWD: /bin/mkdir -p /Volumes/02_HDD_unTar_NFS
+vickers ALL=(root) NOPASSWD: /sbin/mount -t nfs -o vers=3\,tcp\,resvport\,rsize=1048576\,wsize=1048576\,rw 192.168.31.100\:/volume2/02_HDD_unTar /Volumes/02_HDD_unTar_NFS
+vickers ALL=(root) NOPASSWD: /sbin/umount /Volumes/02_HDD_unTar_NFS
+vickers ALL=(root) NOPASSWD: /sbin/umount -f /Volumes/02_HDD_unTar_NFS
